@@ -1,41 +1,41 @@
 html {
-    min-height: 100%;
-    position: relative;
+  min-height: 100%;
+  position: relative;
 }
 
 /* Background image (with saturation) */
 html::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image: url('images/hero/hero-1.png');
-    background-size: cover;
-    background-position: center;
-    filter: saturate(50%);
-    z-index: -3;
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("images/hero/hero-1.png");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(50%);
+  z-index: -3;
 }
 
 /* Gray overlay (50%) */
 html::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: -2;
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -2;
 }
 
-/* Black gradient on top */
+/* Black linear on top */
 body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,0.95),
-        rgba(0,0,0,0.75),
-        rgba(0,0,0,0.75),
-        rgba(0,0,0,0.2)
-    );
-    z-index: -1;
-    pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-linear(
+    to bottom,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.2)
+  );
+  z-index: -1;
+  pointer-events: none;
 }

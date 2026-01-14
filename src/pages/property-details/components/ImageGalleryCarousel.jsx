@@ -22,7 +22,6 @@ export default function ImageGalleryCarousel({ images }) {
 
   const normalizedImages = useMemo(() => {
     if (!Array.isArray(images)) return [];
-
     return images
       .slice()
       .sort((a, b) => (Number(a.number) || 0) - (Number(b.number) || 0))
@@ -42,57 +41,72 @@ export default function ImageGalleryCarousel({ images }) {
     return <div className="gallery-empty">Sin imágenes disponibles</div>;
   }
 
+  const safeThumbs =
+    thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null;
+
   return (
     <>
-      <div className="gallery-wrapper">
-        {/* THUMBS */}
-        <Swiper
-          onSwiper={setThumbsSwiper}
-          direction="vertical"
-          spaceBetween={12}
-          slidesPerView={5}
-          freeMode
-          watchSlidesProgress
-          modules={[FreeMode, Thumbs]}
-          className="gallery-thumbs"
-        >
-          {normalizedImages.map((img) => (
-            <SwiperSlide key={img.id}>
-              <img src={img.src} alt={img.alt} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
+      <div className="igc">
         {/* MAIN */}
         <Swiper
           spaceBetween={10}
           navigation
-          thumbs={{
-            swiper:
-              thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null,
-          }}
+          thumbs={{ swiper: safeThumbs }}
           modules={[Navigation, Thumbs]}
-          className="gallery-main"
+          className="igc-main"
         >
           {normalizedImages.map((img, index) => (
-            <SwiperSlide key={img.id}>
+            <SwiperSlide key={img.id} className="igc-main-slide">
               <button
                 type="button"
-                className="gallery-main-button"
+                className="igc-main-button"
                 onClick={() => {
                   setLightboxIndex(index);
                   setLightboxOpen(true);
                 }}
-                aria-label="Abrir galería"
+                aria-label={`Abrir ${img.alt}`}
               >
-                <img src={img.src} alt={img.alt} />
+                <img src={img.src} alt={img.alt} className="igc-main-img" />
+              </button>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        {/* THUMBS */}
+        <Swiper
+          onSwiper={setThumbsSwiper}
+          direction="horizontal"
+          breakpoints={{
+            // lg+: vertical y estable (sin "auto")
+            1024: {
+              direction: "vertical",
+              slidesPerView: 6,
+              spaceBetween: 12,
+              freeMode: true,
+            },
+          }}
+          // base (mobile)
+          slidesPerView="auto"
+          spaceBetween={10}
+          freeMode
+          watchSlidesProgress
+          modules={[FreeMode, Thumbs]}
+          className="igc-thumbs"
+        >
+          {normalizedImages.map((img) => (
+            <SwiperSlide key={img.id} className="igc-thumb-slide">
+              <button
+                type="button"
+                className="igc-thumb-button"
+                aria-label={`Ver ${img.alt}`}
+              >
+                <img src={img.src} alt={img.alt} className="igc-thumb-img" />
               </button>
             </SwiperSlide>
           ))}
         </Swiper>
       </div>
 
-      {/* LIGHTBOX */}
       <Lightbox
         open={lightboxOpen}
         close={() => setLightboxOpen(false)}

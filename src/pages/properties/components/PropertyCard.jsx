@@ -103,7 +103,7 @@ const PropertyCard = ({ property }) => {
           </div>
         </div>
 
-        {/* Gradiente inferior (se mantiene) */}
+        {/* lineare inferior (se mantiene) */}
         <div className="absolute inset-0 bg-linear-to-t from-black/35 via-black/10 to-transparent" />
       </div>
 

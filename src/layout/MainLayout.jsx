@@ -12,7 +12,7 @@ const MainLayout = () => {
       <ScrollToTop />
       <ScrollToHash />
 
-      <main className="">
+      <main>
         <Outlet />
       </main>
 

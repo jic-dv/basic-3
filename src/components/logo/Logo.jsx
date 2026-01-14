@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const Logo = ({
-  src = "/images/logo/logo-andares-propiedades.png",
+  src = "/images/logo/logo.png",
   alt = "Logo Andares Propiedades",
   to = "/",
   size = "md",

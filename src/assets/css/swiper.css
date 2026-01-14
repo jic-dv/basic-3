@@ -86,3 +86,175 @@
   color: #71717a;
   border-radius: 18px;
 }
+
+/* PROPERTY DETAILS */
+.igc {
+  --igc-radius: 20px;
+  --igc-border: #e4e4e7; /* zinc-200 */
+  --igc-main-h: 320px; /* mobile */
+  --igc-thumb-h: 76px;
+
+  width: 100%;
+  border: 1px solid var(--igc-border);
+  border-radius: var(--igc-radius);
+  background: #fff;
+  overflow: hidden;
+  display: grid;
+  grid-template-areas:
+    "main"
+    "thumbs";
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .igc {
+    --igc-main-h: 420px;
+  }
+}
+
+/* Desktop: thumbs izq / main der */
+@media (min-width: 1024px) {
+  .igc {
+    --igc-main-h: 540px;
+    --igc-thumb-h: 78px;
+
+    grid-template-areas: "thumbs main";
+    grid-template-columns: 128px 1fr;
+    align-items: stretch;
+  }
+}
+
+/* =====================================================
+   MAIN
+   ===================================================== */
+.igc-main {
+  grid-area: main;
+  width: 100%;
+  min-width: 0; /* evita overflow en grid */
+  background: #fff;
+}
+
+/* IMPORTANTE: Swiper necesita altura estable */
+.igc-main,
+.igc-main .swiper-wrapper,
+.igc-main .swiper-slide {
+  height: var(--igc-main-h);
+}
+
+.igc-main-button {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.igc-main-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Flechas */
+/* Base */
+.igc-main .swiper-button-prev,
+.igc-main .swiper-button-next {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  transition: background 0.2s ease, transform 0.2s ease;
+  padding: 15px;
+  border: 1px solid #fff;
+}
+
+.igc-main .swiper-button-prev:hover,
+.igc-main .swiper-button-next:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Active (click) */
+.igc-main .swiper-button-prev:active,
+.igc-main .swiper-button-next:active {
+  transform: scale(0.96);
+}
+
+/* Disabled */
+.igc-main .swiper-button-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* =====================================================
+   THUMBS
+   ===================================================== */
+.igc-thumbs {
+  grid-area: thumbs;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid var(--igc-border);
+  padding: 10px;
+}
+
+/* Mobile thumbs horizontal */
+.igc-thumb-slide {
+  width: 76px !important; /* estable para slidesPerView auto */
+}
+
+/* Desktop thumbs vertical: que calce con el main */
+@media (min-width: 1024px) {
+  .igc-thumbs {
+    border-top: 0;
+    border-right: 1px solid var(--igc-border);
+    padding: 12px;
+
+    /* clave: altura igual al main */
+    height: var(--igc-main-h);
+  }
+  .igc-thumb-slide {
+    width: 100% !important;
+    padding: 0.2rem 0.5rem;
+    height: var(--igc-thumb-h) !important;
+  }
+}
+
+/* Thumb button */
+.igc-thumb-button {
+  width: 100%;
+  height: var(--igc-thumb-h);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #e5e5e5;
+  background: #f4f4f5; /* zinc-100 */
+  padding: 0.2rem;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease,
+    border-color 150ms ease;
+}
+
+.igc-thumb-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 0.7rem;
+}
+
+/* Active thumb */
+.igc-thumbs .swiper-slide-thumb-active .igc-thumb-button {
+  border-color: #a3a3a3;
+}
+
+/* Empty */
+.gallery-empty {
+  padding: 16px;
+  border: 1px dashed #d4d4d8;
+  border-radius: 16px;
+  color: #71717a;
+  background: #fafafa;
+}

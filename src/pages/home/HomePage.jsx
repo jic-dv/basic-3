@@ -27,24 +27,3 @@ const HomePage = () => {
 };
 
 export default HomePage;
-
-// import AboutSection from "./sections/AboutSection";
-// import HeroSection from "./sections/HeroSection";
-// import ServicesSection from "./sections/ServicesSection";
-
-// const HomePage = () => {
-//   return (
-//     <>
-//       {/* Section 1 */}
-//       <HeroSection data={homeData.}/>
-
-//       {/* About Section - Continuar aca */}
-//       <AboutSection />
-
-//       {/* Services Section - Continuar aca */}
-//       <ServicesSection />
-//     </>
-//   );
-// };
-
-// export default HomePage;

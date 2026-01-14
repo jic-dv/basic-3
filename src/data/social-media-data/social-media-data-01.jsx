@@ -5,19 +5,19 @@ import { GrInstagram } from "react-icons/gr";
 const socialMediaData = {
   facebook: {
     title: "Facebook",
-    url: "https://www.facebook.com/profile.php?id=61585860205160",
+    url: "#",
     icon: <FaFacebook />,
   },
 
   instagram: {
     title: "Instagram",
-    url: "https://www.instagram.com/andarespropiedades/",
+    url: "#",
     icon: <GrInstagram />,
   },
 
   x: {
     title: "X - Twitter",
-    url: "",
+    url: "#",
     icon: <FaTwitter />,
   },
 
@@ -29,13 +29,14 @@ const socialMediaData = {
 
   linkedIn: {
     title: "LinkedIn",
-    url: "https://www.linkedin.com/in/andares-propiedades-96650516b/",
+    url: "#",
+
     icon: <FaLinkedin />,
   },
 
   youTube: {
     title: "YouTube",
-    url: "https://youtube.com/@andarespropiedades?si=h-GVSDnoSbYXSmLW",
+    url: "#",
     icon: <FaYoutube />,
   },
 };

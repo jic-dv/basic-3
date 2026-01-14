@@ -1,15 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #fff1f2;
-  --color-brand-100: #ffe4e6;
-  --color-brand-200: #fecdd3;
-  --color-brand-300: #fda4af;
-  --color-brand-400: #fb7185;
+  /* =========================
+     BRAND / PRIMARY (Orange)
+     ========================= */
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe6d6;
+  --color-brand-200: #ffccad;
+  --color-brand-300: #ffb184;
+  --color-brand-400: #ff8c47;
 
-  --color-brand-500: #bf1521; /* primary */
-  --color-brand-600: #a0131c; /* secondary */
-  --color-brand-700: #7f0f16;
-  --color-brand-800: #5e0b10;
-  --color-brand-900: #3d070a;
+  --color-brand-500: #fe6a00; /* Primary */
+  --color-brand-600: #e85f00;
+  --color-brand-700: #c84f00;
+  --color-brand-800: #9f3f00;
+  --color-brand-900: #7a3000;
+
+  /* =========================
+     SECONDARY (Zinc / Cool Gray)
+     ========================= */
+  --color-secondary-50: #f8fafc;
+  --color-secondary-100: #f1f5f9;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e1;
+  --color-secondary-400: #94a3b8;
+
+  --color-secondary-500: #64748b; /* Secondary */
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1f2937;
+  --color-secondary-900: #0f172a;
+
+  /* =========================
+     NEUTRALS (UI / TEXT)
+     ========================= */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e4e4e7;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-800: #27272a;
+  --color-neutral-900: #18181b;
 }

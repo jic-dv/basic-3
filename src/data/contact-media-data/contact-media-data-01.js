@@ -1,7 +1,7 @@
 const contactMediaData = {
   owner: "Andares Propiedades",
-  email: "contacto@andarespropiedades.cl",
-  fromSubject: "www.andarespropiedades.cl",
+  email: "contacto@plantilla.cl",
+  fromSubject: "www.plantilla.cl",
   address: "Santiago, Chile",
 };
 
